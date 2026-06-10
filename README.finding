@@ -1,0 +1,62 @@
+# Security Review Findings
+
+## Finding 1: Hardcoded Credentials
+
+Severity: High
+
+Description:
+The username and password are directly written inside the source code.
+
+Affected Code:
+if username == "admin" and password == "admin123"
+
+Risk:
+An attacker who gains access to the source code can view the credentials.
+
+Recommendation:
+Store credentials securely in a database and use password hashing.
+
+---
+
+## Finding 2: Plain Text Password Handling
+
+Severity: High
+
+Description:
+Passwords are compared as plain text without encryption or hashing.
+
+Risk:
+Passwords can be exposed if the code or memory is compromised.
+
+Recommendation:
+Use SHA-256, bcrypt, or Argon2 hashing algorithms.
+
+---
+
+## Finding 3: No Input Validation
+
+Severity: Medium
+
+Description:
+The application accepts user input without validation.
+
+Risk:
+Invalid or malicious input may cause unexpected behavior.
+
+Recommendation:
+Validate and sanitize all user inputs.
+
+---
+
+## Finding 4: No Account Lockout Mechanism
+
+Severity: Medium
+
+Description:
+Users can attempt unlimited login attempts.
+
+Risk:
+Brute force attacks become easier.
+
+Recommendation:
+Implement account lockout after multiple failed attempts.
